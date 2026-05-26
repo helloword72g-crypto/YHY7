@@ -1,0 +1,60 @@
+══════════════════════════════════════════════════════
+  PallaPay — Railway Full Deploy Setup Guide
+  (Frontend + Backend dono Railway par)
+══════════════════════════════════════════════════════
+
+STEP 1 — RAILWAY VARIABLES
+Railway Dashboard → Service → Variables tab mein:
+
+┌─────────────────┬──────────────────────────────────────────────────┐
+│ Variable Name   │ Value / Instructions                             │
+├─────────────────┼──────────────────────────────────────────────────┤
+│ BOT_TOKEN       │ @BotFather se milega — apna token paste karo     │
+│                 │ e.g. 1234567890:ABCDefghIJKlmnoPQRstuvWXyz       │
+├─────────────────┼──────────────────────────────────────────────────┤
+│ ADMIN_IDS       │ Apna Telegram numeric ID                         │
+│                 │ @userinfobot ko /start bhejo pata karne ke liye  │
+│                 │ Multiple IDs: 123456789,987654321                │
+├─────────────────┼──────────────────────────────────────────────────┤
+│ ADMIN_TOKEN     │ SECRET string — website admin panel ke liye      │
+│                 │ ⚠️ YEH YAAD RAKHO — website mein login hoga isi se│
+│                 │ e.g. MySecret2025! (kuch bhi strong rakho)       │
+├─────────────────┼──────────────────────────────────────────────────┤
+│ DATABASE_URL    │ Railway PostgreSQL add karne ke baad              │
+│                 │ AUTOMATICALLY set ho jaata hai — kuch mat karo   │
+├─────────────────┼──────────────────────────────────────────────────┤
+│ PORT            │ Railway khud set karta hai — mat daalo           │
+└─────────────────┴──────────────────────────────────────────────────┘
+
+──────────────────────────────────────────────────────
+STEP 2 — FIREBASE AUTHORIZED DOMAINS UPDATE
+⚠️ ZARURI HAI — nahi kiya toh Google Login kaam nahi karega
+
+1. Firebase Console: https://console.firebase.google.com
+2. Project "pallaplay-276bb" → Authentication → Settings
+3. "Authorized Domains" tab
+4. "Add Domain" karke apna Railway URL add karo:
+   e.g. web-production-XXXX.up.railway.app
+5. Agar custom domain hai (pallapayexchange.com), wo bhi add karo
+6. Purana Netlify domain (pallapayexchange.netlify.app) HATAO
+
+──────────────────────────────────────────────────────
+STEP 3 — NETLIFY DISCONNECT
+1. Netlify dashboard → Site settings → Delete site
+2. Ya sirf domain (pallapayexchange.com) ko Railway mein point karo:
+   Railway → Service → Settings → Custom Domain add karo
+   Namecheap DNS mein CNAME: @ → railway-provided-CNAME
+
+──────────────────────────────────────────────────────
+STEP 4 — ADMIN PANEL LOGIN
+Website par admin panel access: ADMIN_TOKEN (Railway var) use karo
+NOT purana 'pallapay2025' password — ab Railway token se login hoga
+
+──────────────────────────────────────────────────────
+DEPLOY STEPS:
+1. Yeh saari files Railway mein push karo (GitHub se ya direct)
+2. "Add Service" → "Database" → "PostgreSQL" add karo
+3. Upar wale variables set karo
+4. Auto-deploy hoga — logs mein "✅ Database ready" dikhega
+5. Firebase domains update karo (Step 2)
+══════════════════════════════════════════════════════
